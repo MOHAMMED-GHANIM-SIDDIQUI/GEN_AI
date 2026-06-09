@@ -26,6 +26,8 @@ Those files are not currently committed in this repository. If you want a runnab
 - Added safe error messages instead of failing with unclear file-not-found traces.
 - Reduced the dependency file to direct runtime dependencies.
 - Added `.gitignore` and professional setup documentation.
+- Split the prototype into a `src/` package with testable artifact checks.
+- Added pytest coverage and GitHub Actions CI.
 
 ## Architecture
 
@@ -52,6 +54,37 @@ On macOS/Linux:
 
 ```bash
 source .venv/bin/activate
+```
+
+## Project Structure
+
+```text
+GEN_AI/
+|-- main.py
+|-- requirements.txt
+|-- README.md
+|-- src/
+|   `-- image_captioning_prototype/
+|       |-- app.py
+|       |-- captioner.py
+|       `-- config.py
+|-- tests/
+|   `-- test_artifacts.py
+`-- .github/workflows/ci.yml
+```
+
+## Development Workflow
+
+```bash
+set PYTHONPATH=src
+pytest -q
+python -m compileall main.py src
+```
+
+On macOS/Linux:
+
+```bash
+export PYTHONPATH=src
 ```
 
 ## Usage
